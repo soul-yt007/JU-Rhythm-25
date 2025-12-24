@@ -1,0 +1,480 @@
+[
+  {
+    "fields": [
+      {
+        "name": "language",
+        "type": "string"
+      },
+      {
+        "name": "filename",
+        "type": "string"
+      },
+      {
+        "name": "code",
+        "type": "text"
+      },
+      {
+        "of": [
+          {
+            "type": "number",
+            "title": "Highlighted line"
+          }
+        ],
+        "name": "highlightedLines",
+        "type": "array",
+        "title": "Highlighted lines"
+      }
+    ],
+    "name": "code",
+    "type": "object"
+  },
+  {
+    "fields": [
+      {
+        "name": "name",
+        "type": "string",
+        "title": "Fest Name"
+      },
+      {
+        "name": "about",
+        "type": "text",
+        "title": "About Fest"
+      },
+      {
+        "name": "tagline",
+        "type": "string"
+      },
+      {
+        "name": "logo",
+        "type": "image"
+      },
+      {
+        "name": "heroimg",
+        "type": "image",
+        "title": "Hero Image"
+      },
+      {
+        "name": "razorpaytechnical",
+        "type": "string",
+        "title": "Razorpay Technical Link"
+      },
+      {
+        "name": "razorpaycultural",
+        "type": "string",
+        "title": "Razorpay Cultural Link"
+      },
+      {
+        "name": "razorpaysports",
+        "type": "string",
+        "title": "Razorpay Sports Link"
+      },
+      {
+        "name": "razorpaymedia",
+        "type": "string",
+        "title": "Razorpay Media Link"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "uri",
+                "constraint": {
+                  "options": {
+                    "scheme": [
+                      "/^http$/",
+                      "/^https$/"
+                    ],
+                    "allowRelative": false,
+                    "relativeOnly": false,
+                    "allowCredentials": false
+                  }
+                }
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "insta1",
+        "type": "url",
+        "title": "Instagram Link 1"
+      },
+      {
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "uri",
+                "constraint": {
+                  "options": {
+                    "scheme": [
+                      "/^http$/",
+                      "/^https$/"
+                    ],
+                    "allowRelative": false,
+                    "relativeOnly": false,
+                    "allowCredentials": false
+                  }
+                }
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "insta2",
+        "type": "url",
+        "title": "Instagram Link 2"
+      }
+    ],
+    "name": "festInfo",
+    "type": "document"
+  },
+  {
+    "fields": [
+      {
+        "name": "name",
+        "type": "string",
+        "title": "Star Name"
+      },
+      {
+        "name": "image",
+        "type": "image",
+        "title": "Star Image"
+      }
+    ],
+    "name": "star",
+    "type": "document"
+  },
+  {
+    "fields": [
+      {
+        "name": "name",
+        "type": "string",
+        "title": "Vertical Name"
+      },
+      {
+        "name": "razorpaylink",
+        "type": "string",
+        "title": "Razorpay Link"
+      },
+      {
+        "name": "image",
+        "type": "image",
+        "title": "Vertical Image"
+      },
+      {
+        "options": {
+          "source": "name",
+          "maxLength": 96
+        },
+        "validation": [
+          {
+            "rules": [
+              {
+                "flag": "custom"
+              }
+            ],
+            "level": "error"
+          }
+        ],
+        "name": "slug",
+        "type": "slug"
+      },
+      {
+        "of": [
+          {
+            "fields": [
+              {
+                "name": "name",
+                "type": "string",
+                "title": "Event Name"
+              },
+              {
+                "options": {
+                  "language": "markdown"
+                },
+                "name": "rulemarkdown",
+                "type": "code",
+                "title": "Event Rules Markdown"
+              },
+              {
+                "name": "image",
+                "type": "image",
+                "title": "Event Image"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "name": "events",
+        "type": "array"
+      }
+    ],
+    "name": "vertical",
+    "type": "document"
+  },
+  {
+    "fields": [
+      {
+        "of": [
+          {
+            "fields": [
+              {
+                "validation": [
+                  {
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ],
+                    "level": "error"
+                  }
+                ],
+                "name": "name",
+                "type": "string"
+              },
+              {
+                "validation": [
+                  {
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ],
+                    "level": "error"
+                  }
+                ],
+                "name": "position",
+                "type": "string"
+              },
+              {
+                "options": {
+                  "list": [
+                    {
+                      "title": "Technical",
+                      "value": "technical"
+                    },
+                    {
+                      "title": "Cultural",
+                      "value": "cultural"
+                    },
+                    {
+                      "title": "Sports",
+                      "value": "sports"
+                    },
+                    {
+                      "title": "Media",
+                      "value": "media"
+                    },
+                    {
+                      "title": "Hospitality",
+                      "value": "hospitality"
+                    },
+                    {
+                      "title": "Logistics",
+                      "value": "logistics"
+                    },
+                    {
+                      "title": "Promotion",
+                      "value": "promotion"
+                    },
+                    {
+                      "title": "Sponsorship",
+                      "value": "sponsorship"
+                    },
+                    {
+                      "title": "Admin",
+                      "value": "admin"
+                    }
+                  ]
+                },
+                "validation": [
+                  {
+                    "rules": [
+                      {
+                        "flag": "valid",
+                        "constraint": [
+                          "technical",
+                          "cultural",
+                          "sports",
+                          "media",
+                          "hospitality",
+                          "logistics",
+                          "promotion",
+                          "sponsorship",
+                          "admin"
+                        ]
+                      },
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ],
+                    "level": "error"
+                  }
+                ],
+                "name": "vertical",
+                "type": "string"
+              },
+              {
+                "options": {
+                  "hotspot": true
+                },
+                "validation": [
+                  {
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ],
+                    "level": "error"
+                  }
+                ],
+                "name": "imageUrl",
+                "type": "image",
+                "title": "Image URL"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "name": "secretaries",
+        "type": "array"
+      },
+      {
+        "of": [
+          {
+            "fields": [
+              {
+                "validation": [
+                  {
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ],
+                    "level": "error"
+                  }
+                ],
+                "name": "name",
+                "type": "string"
+              },
+              {
+                "validation": [
+                  {
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ],
+                    "level": "error"
+                  }
+                ],
+                "name": "position",
+                "type": "string"
+              },
+              {
+                "options": {
+                  "list": [
+                    {
+                      "title": "Technical",
+                      "value": "technical"
+                    },
+                    {
+                      "title": "Cultural",
+                      "value": "cultural"
+                    },
+                    {
+                      "title": "Sports",
+                      "value": "sports"
+                    },
+                    {
+                      "title": "Media",
+                      "value": "media"
+                    },
+                    {
+                      "title": "Hospitality",
+                      "value": "hospitality"
+                    },
+                    {
+                      "title": "Promotion",
+                      "value": "promotion"
+                    },
+                    {
+                      "title": "Sponsorship",
+                      "value": "sponsorship"
+                    },
+                    {
+                      "title": "Logistics",
+                      "value": "logistics"
+                    },
+                    {
+                      "title": "Admin",
+                      "value": "admin"
+                    }
+                  ]
+                },
+                "validation": [
+                  {
+                    "rules": [
+                      {
+                        "flag": "valid",
+                        "constraint": [
+                          "technical",
+                          "cultural",
+                          "sports",
+                          "media",
+                          "hospitality",
+                          "promotion",
+                          "sponsorship",
+                          "logistics",
+                          "admin"
+                        ]
+                      },
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ],
+                    "level": "error"
+                  }
+                ],
+                "name": "vertical",
+                "type": "string"
+              },
+              {
+                "options": {
+                  "hotspot": true
+                },
+                "validation": [
+                  {
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ],
+                    "level": "error"
+                  }
+                ],
+                "name": "imageUrl",
+                "type": "image",
+                "title": "Image URL"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "name": "coreTeam",
+        "type": "array"
+      }
+    ],
+    "name": "staff",
+    "type": "document"
+  }
+]
